@@ -10,7 +10,7 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: npm ci && npx expo prebuild -p android --no-install
+      - run: npm ci --legacy-peer-deps&& npx expo prebuild -p android --no-install
         working-directory: app
       - run: ./gradlew assembleRelease
         working-directory: app/android
